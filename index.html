@@ -1,12 +1,109 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="output.css">
-    <title>Mivos - </title>
+    <meta name="description" content="Discover and explore thousands of movies with Mivos. Get ratings, reviews, and detailed information about your favorite films.">
+    <title>Mivos - Discover Amazing Movies</title>
+    <link rel="icon" type="image/png" href="assets/Mivos-icon.png">
+    <link href="src/output.css" rel="stylesheet">
 </head>
 <body>
-    
+    <!-- Navbar -->
+    <nav class="navbar-mivos px-6 py-4 sticky top-0 z-50">
+        <div class="container mx-auto flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-3 cursor-pointer hover:opacity-80 transition">
+                <img src="assets/Mivos-icon.png" alt="Mivos" class="w-10 h-10">
+                <div>
+                    <h1 class="text-2xl font-bold">Mivos</h1>
+                    <p class="text-xs text-purple-200">Movie Information</p>
+                </div>
+            </a>
+            <div class="hidden md:flex gap-8 items-center">
+                <a href="movies.html" class="text-white font-medium hover:text-purple-200 transition">Movies</a>
+                <a href="about.html" class="text-white font-medium hover:text-purple-200 transition">About</a>
+                <a href="search.html">
+                    <button class="search-input px-4 py-2 flex items-center gap-2">
+                        <span class="text-sm">Search movies...</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                    </button>
+                </a>
+            </div>
+            <!-- Mobile Menu Button -->
+            <button id="mobileMenuBtn" class="md:hidden text-white">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden mt-4 pb-4 space-y-3">
+            <a href="movies.html" class="block text-white font-medium hover:text-purple-200 transition">Movies</a>
+            <a href="about.html" class="block text-white font-medium hover:text-purple-200 transition">About</a>
+            <a href="search.html" class="block text-white font-medium hover:text-purple-200 transition">Search</a>
+        </div>
+    </nav>
+    <script>
+        // mobile menu toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        });
+    </script>
+
+    <!-- Hero -->
+    <section class="container mx-auto px-6 py-20 text-center">
+        <div class="max-w-3xl mx-auto">
+            <h2 class="text-5xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+                Discover Movies on Mivos
+            </h2>
+            <p class="text-lg text-purple-200 mb-8">
+                Explore thousands of movies, find ratings, reviews, and everything you need to know about your favorite films.
+            </p>
+            <a href="movies.html">
+                <button class="btn btn-lg bg-gradient-to-r from-purple-600 to-pink-600 border-0 text-white hover:scale-105 transition-transform">
+                    Explore Movies
+                </button>
+            </a>
+        </div>
+    </section>
+
+    <!-- featured movies marquee -->
+    <section class="py-16 overflow-hidden bg-gradient-to-b from-[#1a0b2e] to-[#2d1b4e]">
+        <div class="container mx-auto px-6 mb-8">
+            <h3 class="text-3xl font-bold">Featured Movies</h3>
+        </div>
+        
+        <div class="relative overflow-x-auto scrollbar-hide" id="marquee-wrapper">
+            <div id="marquee-container" class="flex gap-6 items-center px-6">
+                <!-- marquee items will be inserted here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- trending section -->
+    <section class="container mx-auto px-6 py-12">
+        <div class="flex items-center justify-between mb-8">
+            <h3 class="text-3xl font-bold">Trending Now</h3>
+            <a href="movies.html" class="text-purple-400 hover:text-purple-300 transition">View All →</a>
+        </div>
+        
+        <div id="loading" class="flex justify-center items-center py-20">
+            <span class="loading loading-spinner loading-lg text-purple-500"></span>
+        </div>
+
+        <div id="movies-container" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6"></div>
+    </section>
+
+    <!-- footer -->
+    <footer class="bg-[#1a0b2e] py-8 mt-20 border-t border-purple-500/20">
+        <div class="container mx-auto px-6 text-center">
+            <p class="text-purple-300">Mivos – Practical Exam</p>
+            <p class="text-sm text-purple-400 mt-2">Made with passion for movies </p>
+        </div>
+    </footer>
+
+<script src="js/app.js"></script>
 </body>
 </html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Detail - Mivos</title>
+    <link rel="icon" type="image/png" href="assets/Mivos-icon.png">
+    <link href="src/output.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar-mivos px-6 py-4 sticky top-0 z-50">
+        <div class="container mx-auto flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-3 cursor-pointer hover:opacity-80 transition">
+                <img src="assets/Mivos-icon.png" alt="Mivos" class="w-10 h-10">
+                <div>
+                    <h1 class="text-2xl font-bold">Mivos</h1>
+                    <p class="text-xs text-purple-200">Movie Information</p>
+                </div>
+            </a>
+            <div class="hidden md:flex gap-8 items-center">
+                <a href="movies.html" class="text-white font-medium hover:text-purple-200 transition">Movies</a>
+                <a href="about.html" class="text-white font-medium hover:text-purple-200 transition">About</a>
+                <a href="search.html">
+                    <button class="search-input px-4 py-2 flex items-center gap-2">
+                        <span class="text-sm">Search movies...</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                    </button>
+                </a>
+            </div>
+            <button id="mobileMenuBtn" class="md:hidden text-white">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+        <div id="mobileMenu" class="hidden md:hidden mt-4 pb-4 space-y-3">
+            <a href="movies.html" class="block text-white font-medium hover:text-purple-200 transition">Movies</a>
+            <a href="about.html" class="block text-white font-medium hover:text-purple-200 transition">About</a>
+            <a href="search.html" class="block text-white font-medium hover:text-purple-200 transition">Search</a>
+        </div>
+    </nav>
+    <script>
+        document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        });
+    </script>
+
+    <!-- Loading State -->
+    <div id="loading" class="flex justify-center items-center py-40">
+        <span class="loading loading-spinner loading-lg text-purple-500"></span>
+    </div>
+
+    <!-- Movie Detail -->
+    <div id="movieDetail" class="hidden">
+        <!-- Backdrop -->
+        <div id="backdrop" class="relative h-96 overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-t from-[#1a0b2e] via-[#1a0b2e]/80 to-transparent z-10"></div>
+            <img id="backdropImg" class="w-full h-full object-cover opacity-40" alt="">
+        </div>
+
+        <!-- Content -->
+        <div class="container mx-auto px-6 -mt-64 relative z-20">
+            <div class="flex flex-col md:flex-row gap-8">
+                <!-- Poster -->
+                <div class="flex-shrink-0">
+                    <img id="poster" class="w-64 rounded-2xl shadow-2xl shadow-purple-500/30" alt="">
+                </div>
+
+                <!-- Info -->
+                <div class="flex-1">
+                    <h1 id="title" class="text-4xl md:text-5xl font-bold mb-4"></h1>
+                    
+                    <div class="flex flex-wrap gap-4 mb-6">
+                        <span id="rating" class="bg-[#2d1b4e] px-4 py-2 rounded-full text-yellow-400 font-semibold"></span>
+                        <span id="releaseDate" class="bg-[#2d1b4e] px-4 py-2 rounded-full text-purple-300"></span>
+                        <span id="runtime" class="bg-[#2d1b4e] px-4 py-2 rounded-full text-purple-300"></span>
+                    </div>
+
+                    <div id="genres" class="flex flex-wrap gap-2 mb-6"></div>
+
+                    <div class="mb-6">
+                        <h3 class="text-xl font-bold mb-2 text-purple-300">Overview</h3>
+                        <p id="overview" class="text-purple-200 leading-relaxed"></p>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4 mb-6">
+                        <div>
+                            <h4 class="text-sm text-purple-400 mb-1">Original Language</h4>
+                            <p id="language" class="font-semibold"></p>
+                        </div>
+                        <div>
+                            <h4 class="text-sm text-purple-400 mb-1">Popularity</h4>
+                            <p id="popularity" class="font-semibold"></p>
+                        </div>
+                    </div>
+
+                    <a href="movies.html">
+                        <button class="btn btn-lg bg-gradient-to-r from-purple-600 to-pink-600 border-0 text-white hover:scale-105 transition-transform">
+                            ← Back to Movies
+                        </button>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Similar Movies -->
+        <section class="container mx-auto px-6 py-20">
+            <h3 class="text-3xl font-bold mb-8">Similar Movies</h3>
+            <div id="similarMovies" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6"></div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-[#1a0b2e] py-8 mt-20 border-t border-purple-500/20">
+        <div class="container mx-auto px-6 text-center">
+            <p class="text-purple-300">Mivos – Practical Exam</p>
+            <p class="text-sm text-purple-400 mt-2">Made with passion for movies 🎬</p>
+        </div>
+    </footer>
+
+    <script src="js/detail.js"></script>
+</body>
+</html>

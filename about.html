@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Mivos</title>
+    <link rel="icon" type="image/png" href="assets/Mivos-icon.png">
+    <link href="src/output.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar-mivos px-6 py-4 sticky top-0 z-50">
+        <div class="container mx-auto flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-3 cursor-pointer hover:opacity-80 transition">
+                <img src="assets/Mivos-icon.png" alt="Mivos" class="w-10 h-10">
+                <div>
+                    <h1 class="text-2xl font-bold">Mivos</h1>
+                    <p class="text-xs text-purple-200">Movie Information</p>
+                </div>
+            </a>
+            <div class="hidden md:flex gap-8 items-center">
+                <a href="movies.html" class="text-white font-medium hover:text-purple-200 transition">Movies</a>
+                <a href="about.html" class="text-white font-medium hover:text-purple-200 transition">About</a>
+                <a href="search.html">
+                    <button class="search-input px-4 py-2 flex items-center gap-2">
+                        <span class="text-sm">Search movies...</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                    </button>
+                </a>
+            </div>
+            <button id="mobileMenuBtn" class="md:hidden text-white">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+        <div id="mobileMenu" class="hidden md:hidden mt-4 pb-4 space-y-3">
+            <a href="movies.html" class="block text-white font-medium hover:text-purple-200 transition">Movies</a>
+            <a href="about.html" class="block text-white font-medium hover:text-purple-200 transition">About</a>
+            <a href="search.html" class="block text-white font-medium hover:text-purple-200 transition">Search</a>
+        </div>
+    </nav>
+    <script>
+        document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        });
+    </script>
+
+    <!-- About Section -->
+    <section class="container mx-auto px-6 py-20">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-16">
+                <img src="assets/Mivos-icon.png" alt="Mivos" class="w-32 h-32 mx-auto mb-6">
+                <h2 class="text-5xl font-bold mb-4 bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+                    About Mivos
+                </h2>
+                <p class="text-xl text-purple-300">Your gateway to the world of cinema</p>
+            </div>
+
+            <div class="space-y-8">
+                <div class="bg-[#2d1b4e] rounded-2xl p-8 border border-purple-500/20">
+                    <h3 class="text-2xl font-bold mb-4 text-purple-300">What is Mivos?</h3>
+                    <p class="text-purple-200 leading-relaxed">
+                        Mivos is a movie information platform designed to help you discover, explore, and learn about movies from around the world. 
+                        Whether you're looking for the latest blockbusters or timeless classics, Mivos provides comprehensive information about 
+                        thousands of films at your fingertips.
+                    </p>
+                </div>
+
+                <div class="bg-[#2d1b4e] rounded-2xl p-8 border border-purple-500/20">
+                    <h3 class="text-2xl font-bold mb-4 text-purple-300">Features</h3>
+                    <ul class="space-y-3 text-purple-200">
+                        <li class="flex items-start gap-3">
+                            <span class="text-purple-400 text-xl">✓</span>
+                            <span>Browse trending and popular movies</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-purple-400 text-xl">✓</span>
+                            <span>Search for any movie by title</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-purple-400 text-xl">✓</span>
+                            <span>View detailed information including ratings, release dates, and overviews</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-purple-400 text-xl">✓</span>
+                            <span>Discover new movies based on popularity</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-[#2d1b4e] rounded-2xl p-8 border border-purple-500/20">
+                    <h3 class="text-2xl font-bold mb-4 text-purple-300">Our Mission</h3>
+                    <p class="text-purple-200 leading-relaxed">
+                        We believe that everyone should have easy access to movie information. Mivos was created to provide a simple, 
+                        beautiful, and intuitive way to explore the world of cinema. Our goal is to help movie enthusiasts find their 
+                        next favorite film and learn more about the movies they love.
+                    </p>
+                </div>
+
+                <div class="bg-[#2d1b4e] rounded-2xl p-8 border border-purple-500/20">
+                    <h3 class="text-2xl font-bold mb-4 text-purple-300">Data Source</h3>
+                    <p class="text-purple-200 leading-relaxed">
+                        All movie data is powered by The Movie Database (TMDb), one of the most comprehensive and reliable sources 
+                        of movie information available. We're grateful to TMDb for providing this valuable service to the community.
+                    </p>
+                </div>
+            </div>
+
+            <div class="text-center mt-16">
+                <a href="movies.html">
+                    <button class="btn btn-lg bg-gradient-to-r from-purple-600 to-pink-600 border-0 text-white hover:scale-105 transition-transform">
+                        Start Exploring Movies
+                    </button>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#1a0b2e] py-8 mt-20 border-t border-purple-500/20">
+        <div class="container mx-auto px-6 text-center">
+            <p class="text-purple-300">Mivos – Practical Exam</p>
+            <p class="text-sm text-purple-400 mt-2">Made with passion for movies 🎬</p>
+        </div>
+    </footer>
+</body>
+</html>
